@@ -7,22 +7,20 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install kiwi
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y kiwi-desc-vmx
-
-      - name: Build ISO
-        run: |
-          sudo kiwi-ng --type=iso --profile=NurOS system build --description=. --target-dir=./build-tmp
-          sudo kiwi-ng result bundle --target-dir=./build-tmp --bundle-dir=./outdir --id=build
+      - name: Build ISO with kiwi-boxbuild
+        uses: OSInside/kiwi-boxbuild-action@v1
+        with:
+          description: .
+          box: tumbleweed
+          profile: NurOS
+          box-memory: 6G
 
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: nuros-iso
-          path: outdir/*.iso
+          path: kiwi-result
