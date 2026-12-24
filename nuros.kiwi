@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<image schemaversion="7.4" name="NurOS">
+    <description type="system">
+        <author>abdufindik123</author>
+        <contact>abdufindik123@github</contact>
+        <specification>NurOS - Fedora tabanlı, liquid glass + dinamik ada</specification>
+    </description>
+    <preferences>
+        <type image="iso" primary="true" flags="overlay" firmware="efi">
+            <bootloader name="grub2"/>
+        </type>
+        <version>1.0</version>
+        <packagemanager>dnf</packagemanager>
+        <locale>tr_TR</locale>
+        <timezone>Europe/Istanbul</timezone>
+    </preferences>
+    <repository>
+        <source type="url">https://download.fedoraproject.org/pub/fedora/linux/releases/41/Everything/x86_64/os/</source>
+    </repository>
+    <packages type="image">
+        <package name="kernel-core"/>
+        <package name="systemd-boot"/>
+        <package name="gnome-shell"/>
+        <package name="gnome-session"/>
+        <package name="nautilus"/>
+        <package name="gnome-terminal"/>
+        <package name="firefox"/>
+        <package name="git"/>
+        <package name="curl"/>
+        <package name="glib2"/>
+        <package name="gettext"/>
+    </packages>
+    <packages type="bootstrap">
+        <package name="filesystem"/>
+        <package name="glibc"/>
+    </packages>
+</image>
