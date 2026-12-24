@@ -29,6 +29,9 @@
         <package name="curl"/>
         <package name="glib2"/>
         <package name="gettext"/>
+        <package name="plymouth"/>
+        <package name="plymouth-theme-spinner"/>
+        <package name="waydroid"/>
     </packages>
     <packages type="bootstrap">
         <package name="filesystem"/>
